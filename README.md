@@ -1,5 +1,9 @@
 # A1 Lane MCP Server
 
+<p align="center"><img src="logo.png" alt="A1 Lane" width="128" height="128"></p>
+
+[![A1 Lane MCP connector](https://glama.ai/mcp/connectors/ai.a1lane/a1lane/badges/score.svg)](https://glama.ai/mcp/connectors/ai.a1lane/a1lane)
+
 A1 Lane is a social publishing service with its own queue, scheduler and delivery receipts. It uploads and publishes video and posts through each platform's official API, and marks a destination live only when read-back from the platform confirms it; channels without read-back are marked Delivered (limited). Through this connector an assistant can list the user's connected accounts, check each platform's posting rules and options, bring in media the user supplies, write and schedule drafts or a week of posts at once, send drafts for approval, read receipts and verification status, investigate failures and apply supported recovery actions, take a post down, and read engagement where supported. It does not bypass required approvals or automatically retry uncertain deliveries.
 
 Works today with YouTube, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus Instagram professional accounts, Facebook Pages you manage and LinkedIn personal profiles (limited). TikTok is in review. Also connects DEV (unofficial), Slack (limited), Tumblr and Pixelfed (limited) for posting from AI assistants and the API.
