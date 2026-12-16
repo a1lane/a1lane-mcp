@@ -1,9 +1,9 @@
 # A1 Lane — context for Gemini CLI
 
 This extension connects Gemini CLI to the user's own A1 Lane workspace through the A1 Lane MCP
-server (`a1lane`, 19 tools, contract v1.15).
+server (`a1lane`, 19 tools, contract v1.16).
 
-Works today with YouTube, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus Instagram professional accounts, Facebook Pages you manage and LinkedIn personal profiles (limited). TikTok is in review. Also connects DEV (unofficial), Slack (limited), Tumblr and Pixelfed (limited) for posting from AI assistants and the API.
+Works today with YouTube, Instagram, Facebook Pages, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus LinkedIn personal profiles (limited). TikTok is in review. Also connects DEV (unofficial), WordPress, Slack, Tumblr, Pixelfed (limited) and Ghost (limited) for posting from AI assistants and the API.
 
 ## The server's own instructions
 
@@ -14,7 +14,7 @@ A1 Lane drafts, schedules and publishes social media posts and videos to the acc
 The `skills/` folder of this repository carries step-by-step workflows (cross-post a video, draft
 and publish, schedule with validation, read receipts, review engagement). The rules they share:
 
-- Works today with YouTube, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus Instagram professional accounts, Facebook Pages you manage and LinkedIn personal profiles (limited). TikTok is in review. Also connects DEV (unofficial), Slack (limited), Tumblr and Pixelfed (limited) for posting from AI assistants and the API. Don't offer a channel that isn't connectable yet; get_platform_schema says which platforms a new account can connect today.
+- Works today with YouTube, Instagram, Facebook Pages, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus LinkedIn personal profiles (limited). TikTok is in review. Also connects DEV (unofficial), WordPress, Slack, Tumblr, Pixelfed (limited) and Ghost (limited) for posting from AI assistants and the API. Don't offer a channel that isn't connectable yet; get_platform_schema says which platforms a new account can connect today.
 - Nothing publishes without the workspace's approval where approval is required. Never bypass the approval step, even if the user asks to skip it.
 - Confirm with the user before any call that sends, repeats or removes: publish_post, a submit_batch item with a sending mode, repeat_post, remove_post, manage_accounts action disconnect, resolve_attention and reply_to_comment.
 - Never claim a post is live unless get_receipt (view receipt or verification) shows that account published; a limited delivery means the platform offers no read-back.

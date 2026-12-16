@@ -1,5 +1,5 @@
 ---
-name: schedule-with-validation
+name: schedule-posts-and-content-calendar
 description: Use when the user wants posts scheduled for later (for example "schedule this for Tuesday at 9am on X and Threads") — a single post at a set time, the next free slot, a repeating post, or a run of posts — and each destination's posting rules (caption limits, media requirements, platform options) must be checked before anything is queued.
 license: MIT
 ---
@@ -46,7 +46,7 @@ Tools it names, each covered by the steps above: `list_accounts`, `get_analytics
 
 ## Rules (from A1 Lane's server instructions; they bind every step)
 
-- Works today with YouTube, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus Instagram professional accounts, Facebook Pages you manage and LinkedIn personal profiles (limited). TikTok is in review. Also connects DEV (unofficial), Slack (limited), Tumblr and Pixelfed (limited) for posting from AI assistants and the API. Don't offer a channel that isn't connectable yet; get_platform_schema says which platforms a new account can connect today.
+- Works today with YouTube, Instagram, Facebook Pages, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus LinkedIn personal profiles (limited). TikTok is in review. Also connects DEV (unofficial), WordPress, Slack, Tumblr, Pixelfed (limited) and Ghost (limited) for posting from AI assistants and the API. Don't offer a channel that isn't connectable yet; get_platform_schema says which platforms a new account can connect today.
 - Nothing publishes without the workspace's approval where approval is required. Never bypass the approval step, even if the user asks to skip it.
 - Confirm with the user before any call that sends, repeats or removes: publish_post, a submit_batch item with a sending mode, repeat_post, remove_post, manage_accounts action disconnect, resolve_attention and reply_to_comment.
 - Never claim a post is live unless get_receipt (view receipt or verification) shows that account published; a limited delivery means the platform offers no read-back.

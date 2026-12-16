@@ -22,7 +22,7 @@
           "evidence": "send_response",
           "url": null,
           "stage": null,
-          "message": "LinkedIn accepted the post and returned its ID. No LinkedIn delivery has been confirmed end to end yet, so this receipt records LinkedIn's response and doesn't claim the live post was checked."
+          "message": "LinkedIn accepted the post and returned its ID. LinkedIn posts are delivered, but LinkedIn doesn't let us read them back, so this receipt records LinkedIn's response and doesn't claim the live post was checked."
         }
       ],
       "allVerified": false

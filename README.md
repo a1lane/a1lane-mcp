@@ -1,8 +1,12 @@
 # A1 Lane MCP Server
 
+<p align="center"><img src="logo.png" alt="A1 Lane" width="128" height="128"></p>
+
+[![A1 Lane MCP connector](https://glama.ai/mcp/connectors/ai.a1lane/a1lane/badges/score.svg)](https://glama.ai/mcp/connectors/ai.a1lane/a1lane)
+
 A1 Lane is a social publishing service with its own queue, scheduler and delivery receipts. It uploads and publishes video and posts through each platform's official API, and marks a destination live only when read-back from the platform confirms it; channels without read-back are marked Delivered (limited). Through this connector an assistant can list the user's connected accounts, check each platform's posting rules and options, bring in media the user supplies, write and schedule drafts or a week of posts at once, send drafts for approval, read receipts and verification status, investigate failures and apply supported recovery actions, take a post down, and read engagement where supported. It does not bypass required approvals or automatically retry uncertain deliveries.
 
-Works today with YouTube, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus Instagram professional accounts, Facebook Pages you manage and LinkedIn personal profiles (limited). TikTok is in review. Also connects DEV (unofficial), Slack (limited), Tumblr and Pixelfed (limited) for posting from AI assistants and the API.
+Works today with YouTube, Instagram, Facebook Pages, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus LinkedIn personal profiles (limited). TikTok is in review. Also connects DEV (unofficial), WordPress, Slack, Tumblr, Pixelfed (limited) and Ghost (limited) for posting from AI assistants and the API.
 
 A listing in an assistant's directory isn't any platform's approval. LinkedIn Community Management access (for Company Pages) is a separate permission still in review; personal-profile connections are available today.
 
@@ -11,14 +15,14 @@ inventory (`TOOLS.md`), and client packaging: a Claude Code plugin and marketpla
 extension, a Cursor plugin manifest and installable workflow skills. The A1 Lane service itself is
 hosted and is not distributed here; there is nothing to run locally.
 
-- Endpoint: `https://a1lane.ai/mcp/v1` (Streamable HTTP), contract v1.15, 19 tools
+- Endpoint: `https://a1lane.ai/mcp/v1` (Streamable HTTP), contract v1.16, 19 tools
 - Sign-in: OAuth 2.1 with PKCE. Your client opens a1lane.ai, you sign in and approve one workspace and its scopes.
 - Listed in the official MCP Registry as ai.a1lane/a1lane. A1 Lane is available in Claude's connector directory.
 
 ## Install
 
 Exact, current steps for every client live on one page: https://a1lane.ai/mcp. Each section below says
-whether we have run that connect ourselves. Whichever client you use: Works today with YouTube, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus Instagram professional accounts, Facebook Pages you manage and LinkedIn personal profiles (limited). TikTok is in review. Also connects DEV (unofficial), Slack (limited), Tumblr and Pixelfed (limited) for posting from AI assistants and the API.
+whether we have run that connect ourselves. Whichever client you use: Works today with YouTube, Instagram, Facebook Pages, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus LinkedIn personal profiles (limited). TikTok is in review. Also connects DEV (unofficial), WordPress, Slack, Tumblr, Pixelfed (limited) and Ghost (limited) for posting from AI assistants and the API.
 
 ### Claude (claude.ai and Claude Desktop)
 
@@ -55,7 +59,7 @@ Inside a session the same two steps are:
 
 Then run `/mcp` and sign in to A1 Lane when asked.
 
-Not yet tested end to end with Claude Code. Steps follow [Claude Code's plugin marketplace docs](https://code.claude.com/docs/en/plugin-marketplaces) as of 15 Nov 2026.
+Not yet tested end to end with Claude Code. Steps follow [Claude Code's MCP docs](https://code.claude.com/docs/en/mcp) as of 26 Nov 2026.
 
 ### ChatGPT
 
@@ -91,7 +95,7 @@ Or add it by hand to `~/.cursor/mcp.json` (every project) or `.cursor/mcp.json` 
 
 This repo also carries a Cursor plugin manifest (`.cursor-plugin/plugin.json`: the server plus the skills). It is not listed in Cursor's marketplace yet.
 
-Not yet tested end to end with Cursor. Steps follow [Cursor's MCP docs](https://cursor.com/docs/mcp) as of 2 Nov 2026.
+Not yet tested end to end with Cursor. Steps follow [Cursor's MCP docs](https://cursor.com/docs/mcp) as of 26 Nov 2026.
 
 ### VS Code / GitHub Copilot
 
@@ -114,7 +118,7 @@ Or add it to `.vscode/mcp.json` (VS Code's key is `servers`):
 }
 ```
 
-Not yet tested end to end with VS Code. Steps follow [VS Code's MCP developer guide](https://code.visualstudio.com/api/extension-guides/ai/mcp) as of 9 Nov 2026.
+Not yet tested end to end with VS Code. Steps follow [VS Code's MCP configuration reference](https://code.visualstudio.com/docs/copilot/reference/mcp-configuration) as of 26 Nov 2026.
 
 ### Gemini CLI
 
@@ -241,7 +245,7 @@ A sample `get_verification_status` result (a sample, not a real post; the `verif
           "evidence": "send_response",
           "url": null,
           "stage": null,
-          "message": "LinkedIn accepted the post and returned its ID. No LinkedIn delivery has been confirmed end to end yet, so this receipt records LinkedIn's response and doesn't claim the live post was checked."
+          "message": "LinkedIn accepted the post and returned its ID. LinkedIn posts are delivered, but LinkedIn doesn't let us read them back, so this receipt records LinkedIn's response and doesn't claim the live post was checked."
         }
       ],
       "allVerified": false
@@ -260,7 +264,7 @@ A sample `get_verification_status` result (a sample, not a real post; the `verif
 
 ## Tools
 
-19 tools in contract v1.15. 9 are read-only and 8 are
+19 tools in contract v1.16. 9 are read-only and 8 are
 annotated destructive (they send, remove or overwrite something), so clients that honour
 MCP tool annotations ask you before those calls. The server's instructions also tell the assistant
 to confirm with you before any call that sends or removes. Annotations per tool: [`TOOLS.md`](TOOLS.md).

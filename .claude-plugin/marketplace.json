@@ -9,7 +9,7 @@
     {
       "name": "a1-lane",
       "source": "./",
-      "description": "Draft, schedule and publish social posts and videos, with per-destination delivery receipts and platform read-back verification where available. Works today with YouTube, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus Instagram professional accounts, Facebook Pages you manage and LinkedIn personal profiles (limited). TikTok is in review. Also connects DEV (unofficial), Slack (limited), Tumblr and Pixelfed (limited) for posting from AI assistants and the API.",
+      "description": "Draft, schedule and publish social posts and videos, with per-destination delivery receipts and platform read-back verification where available. Works today with YouTube, Instagram, Facebook Pages, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus LinkedIn personal profiles (limited). TikTok is in review. Also connects DEV (unofficial), WordPress, Slack, Tumblr, Pixelfed (limited) and Ghost (limited) for posting from AI assistants and the API.",
       "author": {
         "name": "A1Lane LLC",
         "url": "https://a1lane.ai",
@@ -21,12 +21,26 @@
       "license": "MIT",
       "keywords": [
         "social-media",
-        "scheduling",
-        "publishing",
-        "video",
+        "social-media-scheduler",
+        "schedule-posts",
+        "instagram",
         "youtube",
-        "mcp",
-        "delivery-receipts"
+        "x-twitter",
+        "facebook",
+        "instagram-reels",
+        "youtube-shorts",
+        "cross-posting",
+        "content-calendar",
+        "bulk-scheduling",
+        "video",
+        "social-media-analytics",
+        "best-time-to-post",
+        "threads",
+        "pinterest",
+        "linkedin",
+        "bluesky",
+        "delivery-receipts",
+        "mcp"
       ]
     }
   ]

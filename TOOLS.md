@@ -1,4 +1,4 @@
-# A1 Lane MCP — tool inventory (contract v1.15)
+# A1 Lane MCP — tool inventory (contract v1.16)
 
 19 tools served at `https://a1lane.ai/mcp/v1`. `tools/list` is filtered by the token's scope: `read` sees 10, `read write` sees 15, `read write publish` sees 19, and all four scopes (adding `accounts`) see all 19. The annotations below are the values the server serves; "destructive" includes public sends that cannot be recalled, so clients that honour annotations ask before those calls.
 
