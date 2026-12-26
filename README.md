@@ -204,7 +204,7 @@ Not yet tested end to end with the skills CLI. Steps follow [the skills CLI's di
 - Client registration: Client ID Metadata Documents or Dynamic Client Registration; nothing to pre-register
 - Scopes: `read`, `write`, `publish`, `accounts`
 - Server card: `https://a1lane.ai/.well-known/mcp/server-card.json`
-- A workspace token (`plt_your_workspace_token`, sent as `Authorization: Bearer`) also works for developer setups; create it in Settings → API & Webhooks. Never paste a token into a chat.
+- A workspace token (`plt_your_workspace_token`, sent as `Authorization: Bearer`) also works for developer setups; create it in Settings → Developers. Never paste a token into a chat.
 
 Steps follow [the MCP authorization spec](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization) as of 2 Nov 2026.
 
