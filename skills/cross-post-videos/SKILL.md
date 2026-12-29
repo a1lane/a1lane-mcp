@@ -1,6 +1,6 @@
 ---
 name: cross-post-videos
-description: Use when the user wants one video posted to several of their connected social accounts (for example "upload this to YouTube and share it on X, Threads and Pinterest"), from a public link or a file on their phone or computer, and wants to know where it actually went out.
+description: Use when the user wants to cross-post or upload one video, Reel or Short to several of their connected social accounts at once (for example "upload this to YouTube and share it on Instagram, X, Threads and Pinterest"), from a public link or a file on their phone or computer, and wants to know where it actually went out.
 license: MIT
 ---
 
@@ -48,7 +48,7 @@ Tools it names, each covered by the steps above: `list_accounts`, `get_platform_
 
 ## Rules (from A1 Lane's server instructions; they bind every step)
 
-- Works today with YouTube, Instagram, Facebook Pages, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus LinkedIn personal profiles (limited). TikTok is in review. Also connects DEV (unofficial), WordPress, Slack, Tumblr, Pixelfed (limited) and Ghost (limited) for posting from AI assistants and the API. Don't offer a channel that isn't connectable yet; get_platform_schema says which platforms a new account can connect today.
+- Works today with YouTube, Instagram, Facebook Pages, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus TikTok and LinkedIn personal profiles (limited). Also connects DEV (unofficial), WordPress, Slack, Tumblr and Ghost for posting from AI assistants and the API. Don't offer a channel that isn't connectable yet; get_platform_schema says which platforms a new account can connect today.
 - Nothing publishes without the workspace's approval where approval is required. Never bypass the approval step, even if the user asks to skip it.
 - Confirm with the user before any call that sends, repeats or removes: publish_post, a submit_batch item with a sending mode, repeat_post, remove_post, manage_accounts action disconnect, resolve_attention and reply_to_comment.
 - Never claim a post is live unless get_receipt (view receipt or verification) shows that account published; a limited delivery means the platform offers no read-back.

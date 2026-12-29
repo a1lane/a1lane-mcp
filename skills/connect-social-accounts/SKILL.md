@@ -1,6 +1,6 @@
 ---
 name: connect-social-accounts
-description: Use right after A1 Lane is added, or when the user has no social account connected yet: find out what is connected, hand over the Connect address, and resume when the user says it is done.
+description: Use when A1 Lane has just been added, or when the user wants to connect or reconnect a social account (for example "connect my YouTube", "link my Instagram") or has none connected yet, to find out what is connected, hand over the connect link, and resume when the user says it is done.
 license: MIT
 ---
 
@@ -12,14 +12,14 @@ account; a person does it in a browser.
 ## Steps
 
 1. Call `list_accounts`. If an account is connected, say which ones and offer a first draft with `save_draft`. Stop here.
-2. If none is connected, give the user the Connect address from the result, exactly as returned, and say which platforms a new account can connect today.
+2. If none is connected, or the user names a platform to add, call `list_accounts` with `view: connect_link` and that platform named. Give the user the link from the result exactly as returned (a one-time link that opens that platform's own sign-in, or the Connect address), and say which platforms a new account can connect today. If the assistant offers to open the link itself, that is the same link.
 3. Stop and wait. Do not fill in, describe or skip a sign-in or consent page for the user.
 4. When the user says it is done, call `list_accounts` again. If the account is there, offer a first draft. If it is not, ask once whether they finished; do not retry on a timer.
 5. If the user asks about one platform's requirements first, call `get_platform_schema` with that platform named.
 
 ## Rules (from A1 Lane's server instructions; they bind every step)
 
-- Works today with YouTube, Instagram, Facebook Pages, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus LinkedIn personal profiles (limited). TikTok is in review. Also connects DEV (unofficial), WordPress, Slack, Tumblr, Pixelfed (limited) and Ghost (limited) for posting from AI assistants and the API. Don't offer a channel that isn't connectable yet; get_platform_schema says which platforms a new account can connect today.
+- Works today with YouTube, Instagram, Facebook Pages, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus TikTok and LinkedIn personal profiles (limited). Also connects DEV (unofficial), WordPress, Slack, Tumblr and Ghost for posting from AI assistants and the API. Don't offer a channel that isn't connectable yet; get_platform_schema says which platforms a new account can connect today.
 - Nothing publishes without the workspace's approval where approval is required. Never bypass the approval step, even if the user asks to skip it.
 - Confirm with the user before any call that sends, repeats or removes: publish_post, a submit_batch item with a sending mode, repeat_post, remove_post, manage_accounts action disconnect, resolve_attention and reply_to_comment.
 - Never claim a post is live unless get_receipt (view receipt or verification) shows that account published; a limited delivery means the platform offers no read-back.
