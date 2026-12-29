@@ -1,8 +1,8 @@
 {
   "name": "a1-lane",
   "displayName": "A1 Lane",
-  "version": "1.16.0",
-  "description": "Social media scheduler for Instagram, YouTube, X (Twitter), Facebook Pages, Threads and Pinterest: schedule and cross-post Reels, Shorts, Stories, carousels and videos, plan a content calendar, see views, likes, best times to post, reply to comments where allowed, and get a delivery receipt per account showing what went live or failed. Nothing sends until you approve. Also Bluesky, Mastodon, Discord, Telegram, DEV (unofficial), WordPress, Slack, Tumblr and LinkedIn personal profiles (limited).",
+  "version": "1.17.0",
+  "description": "Social media scheduler for Instagram, YouTube, X (Twitter), Facebook Pages, Threads and Pinterest: schedule and cross-post Reels, Shorts, Stories, carousels and videos, plan a content calendar, see views, likes, best times to post, reply to comments where allowed, and get a delivery receipt per account showing what went live or failed. Nothing sends until you approve. Also Bluesky, Mastodon, Discord, Telegram, DEV (unofficial), WordPress and TikTok and LinkedIn personal profiles (limited).",
   "author": {
     "name": "A1Lane LLC",
     "url": "https://a1lane.ai",

@@ -4,9 +4,9 @@
 
 [![A1 Lane MCP connector](https://glama.ai/mcp/connectors/ai.a1lane/a1lane/badges/score.svg)](https://glama.ai/mcp/connectors/ai.a1lane/a1lane)
 
-A1 Lane is a social publishing service with its own queue, scheduler and delivery receipts. It uploads and publishes video and posts through each platform's official API, and marks a destination live only when read-back from the platform confirms it; channels without read-back are marked Delivered (limited). Through this connector an assistant can list the user's connected accounts, check each platform's posting rules and options, bring in media the user supplies, write and schedule drafts or a week of posts at once, send drafts for approval, read receipts and verification status, investigate failures and apply supported recovery actions, take a post down, and read engagement where supported. It does not bypass required approvals or automatically retry uncertain deliveries.
+A1 Lane is a social publishing service with its own queue, scheduler and delivery receipts. It uploads and publishes video and posts through each platform's official API, and marks a destination live only when read-back from the platform confirms it; channels without read-back are marked Delivered (limited), except LinkedIn and Telegram, which are marked Delivered on the post link the platform returns. Through this connector an assistant can list the user's connected accounts, check each platform's posting rules and options, bring in media the user supplies, write and schedule drafts or a week of posts at once, send drafts for approval, read receipts and verification status, investigate failures and apply supported recovery actions, take a post down, and read engagement where supported. It does not bypass required approvals or automatically retry uncertain deliveries.
 
-Works today with YouTube, Instagram, Facebook Pages, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus LinkedIn personal profiles (limited). TikTok is in review. Also connects DEV (unofficial), WordPress, Slack, Tumblr, Pixelfed (limited) and Ghost (limited) for posting from AI assistants and the API.
+Works today with YouTube, Instagram, Facebook Pages, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus TikTok and LinkedIn personal profiles (limited). Also connects DEV (unofficial), WordPress, Slack, Tumblr and Ghost for posting from AI assistants and the API.
 
 A listing in an assistant's directory isn't any platform's approval. LinkedIn Community Management access (for Company Pages) is a separate permission still in review; personal-profile connections are available today.
 
@@ -15,14 +15,14 @@ inventory (`TOOLS.md`), and client packaging: a Claude Code plugin and marketpla
 extension, a Cursor plugin manifest and installable workflow skills. The A1 Lane service itself is
 hosted and is not distributed here; there is nothing to run locally.
 
-- Endpoint: `https://a1lane.ai/mcp/v1` (Streamable HTTP), contract v1.16, 19 tools
+- Endpoint: `https://a1lane.ai/mcp/v1` (Streamable HTTP), contract v1.17, 19 tools
 - Sign-in: OAuth 2.1 with PKCE. Your client opens a1lane.ai, you sign in and approve one workspace and its scopes.
 - Listed in the official MCP Registry as ai.a1lane/a1lane. A1 Lane is available in Claude's connector directory.
 
 ## Install
 
 Exact, current steps for every client live on one page: https://a1lane.ai/mcp. Each section below says
-whether we have run that connect ourselves. Whichever client you use: Works today with YouTube, Instagram, Facebook Pages, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus LinkedIn personal profiles (limited). TikTok is in review. Also connects DEV (unofficial), WordPress, Slack, Tumblr, Pixelfed (limited) and Ghost (limited) for posting from AI assistants and the API.
+whether we have run that connect ourselves. Whichever client you use: Works today with YouTube, Instagram, Facebook Pages, X, Pinterest, Threads, Bluesky, Mastodon, Discord and Telegram, plus TikTok and LinkedIn personal profiles (limited). Also connects DEV (unofficial), WordPress, Slack, Tumblr and Ghost for posting from AI assistants and the API.
 
 ### Claude (claude.ai and Claude Desktop)
 
@@ -264,7 +264,7 @@ A sample `get_verification_status` result (a sample, not a real post; the `verif
 
 ## Tools
 
-19 tools in contract v1.16. 9 are read-only and 8 are
+19 tools in contract v1.17. 9 are read-only and 8 are
 annotated destructive (they send, remove or overwrite something), so clients that honour
 MCP tool annotations ask you before those calls. The server's instructions also tell the assistant
 to confirm with you before any call that sends or removes. Annotations per tool: [`TOOLS.md`](TOOLS.md).
@@ -272,11 +272,11 @@ to confirm with you before any call that sends or removes. Annotations per tool:
 | Tool | Scope | What it does |
 |---|---|---|
 | `add_media` | write | **Add a video or image to the media library.** Use when the user wants to post a video or photo from a link (a public https URL) or from a file on their phone or computer, or to upload one. |
-| `get_analytics` | read | **Get engagement, best times and delivery recaps.** Use when the user asks how a post or their accounts performed, when to post (the best time or day they should post), or what went out recently. |
+| `get_analytics` | read | **Get engagement, best times and delivery recaps.** Use when the user asks how a post or their accounts performed, which posts did best, how many followers they have, when to post (the best time or day they should post), or what went out. |
 | `get_platform_schema` | read | **Get a platform's posting rules.** Use before writing or scheduling a post, or when the user asks what a platform allows: caption length, video and image limits, carousel size, whether threads and first comments work, disclosure flags, and every per-post option with its type and allowed values. |
 | `get_receipt` | read | **Get a post's delivery receipt.** Use when the user asks whether a post went out, where it is live, what its link is, what happened to it, or how to finish it in a platform's app. |
 | `get_workspace` | read | **Get A1 Lane workspace, plan and limits.** Use when the user asks about their A1 Lane workspace: which one this is, its plan, whether they can create another workspace, how many accounts or queued posts it can still hold, whether posts need approval, its timezone, or why publishing is paused; and before writing a caption, for the brand's rules. |
-| `list_accounts` | read | **List connected social accounts.** Use when the user asks which social media accounts are connected to A1 Lane for posting, which account to post to, whether one needs reconnecting, or how to connect a new one. |
+| `list_accounts` | read | **List connected social accounts.** Use when the user asks which social media accounts are connected to A1 Lane for posting, which account to post to, which Pinterest board to pin to, whether one needs reconnecting, or how to connect a new one. |
 | `list_media` | read | **List the media library or check an upload.** Use when the user asks what videos or images are already in their A1 Lane media library, wants to reuse an earlier file, or after add_media with source upload_link to see whether their file has arrived. |
 | `list_post_comments` | read | **Read comments on a published post.** Use when the user asks what people said on one of their published posts, or which comments need an answer. |
 | `list_posts` | read | **List posts, problems, repeats and batches.** Use when the user asks to see the posts they drafted, scheduled or published through A1 Lane, what needs fixing, which posts repeat, or how a batch is going. |
@@ -287,7 +287,7 @@ to confirm with you before any call that sends or removes. Annotations per tool:
 | `reply_to_comment` | publish | **Reply to a comment on a post.** Use when the user asks to answer or reply to a comment on their own published post. |
 | `report_problem` | read | **Report a problem to the A1 Lane team.** Use when one of this server's tools failed, returned something unexpected, lacks a capability the user needed, or its instructions were unclear, after you have followed the error's fix_hint. |
 | `resolve_attention` | publish | **Fix a delivery problem.** Use when the user asks to fix, retry or re-send a failed post, or to clear an item from list_posts view attention. |
-| `save_draft` | write | **Create, edit or copy a social post draft.** Use when the user asks to write, prepare, cross-post or set up a social media post, video, carousel or thread, to change a draft or a scheduled post before it starts delivering, or to start a new post from an existing one. |
+| `save_draft` | write | **Create, edit or copy a social post draft.** Use when the user asks to write, prepare, cross-post or set up a social media post, video, carousel or thread, to change a draft or scheduled post, or to start a new post from an existing one. |
 | `search_instagram_audio` | read | **Search Instagram audio for a Reel.** Use when the user wants music, a trending sound or other audio on an Instagram Reel. |
 | `submit_batch` | write | **Create many posts at once.** Use when the user wants several different posts set up at once: a week of content, a content calendar or a bulk schedule. |
 
